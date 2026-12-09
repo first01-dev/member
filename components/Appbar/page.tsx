@@ -26,6 +26,9 @@ import Button from '@mui/material/Button';
 import IosShareRoundedIcon from '@mui/icons-material/IosShareRounded';
 import AddBoxOutlinedIcon from '@mui/icons-material/AddBoxOutlined';
 
+import React from 'react'
+import { Fab,Portal } from '@mui/material'
+
 
 const NAV_COLOR = '#5B5FEF'
 
@@ -259,164 +262,196 @@ export default function BottomNav() {
       />
 
       {/* MENU */}
-<Box
-  sx={{
-    position: 'relative',
-    zIndex: 2,
-    display: 'flex',
-    padding: '0 8px',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    height: '100%',
-  }}
->
-  {allNavItems.map(({ label, icon: Icon, path, onClick }) => {
+      <Box
+        sx={{
+          position: 'relative',
+          zIndex: 2,
+          display: 'flex',
+          padding: '0 8px',
+          alignItems: 'center',
+          justifyContent: 'space-around',
+          height: '100%',
+        }}
+      >
+        
+        {allNavItems.map(({ label, icon: Icon, path, onClick }) => {
 
-    // เช็กว่าต้องมี path ถึงจะเทียบ active (ปุ่ม Install App จะได้ไม่ขึ้นสี Active มั่ว)
-    const active = Boolean(path) && path === activePath;
+          // เช็กว่าต้องมี path ถึงจะเทียบ active (ปุ่ม Install App จะได้ไม่ขึ้นสี Active มั่ว)
+          const active = Boolean(path) && path === activePath;
 
-    return (
-      <>
-        <Box
-
-          // 2. ใช้ label เป็น key แทน path (เผื่อในอนาคตมีหลายปุ่มที่ path เป็นค่าว่าง '' จะได้ไม่ชนกัน)
-          key={label}
-          // 3. เช็กก่อนว่ามี onClick ไหม ถ้ามีให้สั่งติดตั้ง ถ้าไม่มีค่อยเปลี่ยนหน้า
-          onClick={() => {
-            if (onClick) {
-              onClick(); // กด Install App -> อยู่หน้าเดิม + เด้งหน้าต่าง Install ทันที!
-            } else {
-              handleNavigation(path); // กดเมนูอื่น -> เปลี่ยนหน้าตามปกติ
-            }
-          }}
-          
-          // key={path}
-          // onClick={() => handleNavigation(path)}
-          sx={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            transition: 'all .35s cubic-bezier(.4,0,.2,1)',
-            transform: active
-              ? 'translateY(10px)'
-              : 'translateY(0)',
-          }}
-        >
-          <Icon
-            sx={{
-              fontSize: 26,
-              color: active
-                ? NAV_COLOR
-                : '#B9B9B9',
-              transition: 'all .3s ease',
-            }}
-          />
-
-          <Typography
-            sx={{
-              mt: '2px',
-              fontSize: 10,
-              lineHeight: 1,
-              fontWeight: active ? 700 : 500,
-              color: active
-                ? NAV_COLOR
-                : '#B9B9B9',
-              transition: 'all .3s ease',
-            }}
-          >
-            {label}
-          </Typography>
-        </Box>
-
-        <Dialog
-          open={showInstallModal}
-          onClose={() => setShowInstallModal(false)}
-          maxWidth="xs"
-          fullWidth
-          PaperProps={{
-            sx: { borderRadius: 3, p: 0.5 }, // ปรับมุมโค้งให้ดูทันสมัย
-          }}
-        >
-          <DialogTitle sx={{ fontWeight: 700, fontSize: 18, pb: 1 }}>
-            ปักหมุด YAAKZ!! Member ไว้ที่หน้าจอ
-          </DialogTitle>
-
-          <DialogContent>
-            {isIOS ? (
-              // --- ข้อความสำหรับ iPhone / iPad ---
-              <>
-                <Typography sx={{ mb: 2, fontSize: 14, color: 'text.secondary' }}>
-                  เพิ่มทางลัดลงหน้าจอมือถือ เพื่อเข้าใช้งานครั้งต่อไปได้ในคลิกเดียว ทำตาม 2 ขั้นตอนนี้เลย:
-                </Typography>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                  <IosShareRoundedIcon color="primary" />
-                  <Typography sx={{ fontSize: 14 }}>
-                    1. กดปุ่ม <b>แชร์ (Share)</b> ที่แถบด้านล่างของ Safari
-                  </Typography>
-                </Box>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                  <AddBoxOutlinedIcon color="primary" />
-                  <Typography sx={{ fontSize: 14 }}>
-                    2. เลื่อนลงมาแล้วกด <b>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</b>
-                  </Typography>
-                </Box>
-              </>
-            ) : (
-              // --- ข้อความสำหรับ Android / คอมพิวเตอร์ ---
-              <Typography sx={{ fontSize: 14, color: 'text.secondary', lineHeight: 1.6 }}>
-                กดเพิ่มทางลัดลงหน้าจอมือถือหรือคอมพิวเตอร์ เพื่อเข้าใช้งาน <b>YAAKZ!! Member</b> ครั้งต่อไปได้ในคลิกเดียว ไม่ต้องพิมพ์ลิงก์ใหม่ให้เสียเวลา
-              </Typography>
-            )}
-          </DialogContent>
-
-          <DialogActions sx={{ px: 3, pb: 2 }}>
-            {isIOS ? (
-              <Button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowInstallModal(false);
+          return (
+            <React.Fragment key={label}>
+              <Box
+                // 2. ใช้ label เป็น key แทน path (เผื่อในอนาคตมีหลายปุ่มที่ path เป็นค่าว่าง '' จะได้ไม่ชนกัน)
+                key={label}
+                // 3. เช็กก่อนว่ามี onClick ไหม ถ้ามีให้สั่งติดตั้ง ถ้าไม่มีค่อยเปลี่ยนหน้า
+                onClick={() => {
+                  if (onClick) {
+                    onClick(); // กด Install App -> อยู่หน้าเดิม + เด้งหน้าต่าง Install ทันที!
+                  } else {
+                    handleNavigation(path); // กดเมนูอื่น -> เปลี่ยนหน้าตามปกติ
+                  }
                 }}
-                variant="contained"
-                fullWidth
-                sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
+                
+                // key={path}
+                // onClick={() => handleNavigation(path)}
+                sx={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  transition: 'all .35s cubic-bezier(.4,0,.2,1)',
+                  transform: active
+                    ? 'translateY(10px)'
+                    : 'translateY(0)',
+                }}
               >
-                เข้าใจแล้ว
-              </Button>
-            ) : (
-              <>
-                <Button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setShowInstallModal(false);
+                <Icon
+                  sx={{
+                    fontSize: 26,
+                    color: active
+                      ? NAV_COLOR
+                      : '#B9B9B9',
+                    transition: 'all .3s ease',
                   }}
-                  color="inherit"
-                  sx={{ textTransform: 'none' }}
-                >
-                  ไว้ทีหลัง
-                </Button>
-                <Button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    confirmAndroidInstall();
-                  }}
-                  variant="contained"
-                  startIcon={<AddToHomeScreenRounded />}
-                  sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
-                >
-                  เพิ่มทางลัด
-                </Button>
-              </>
-            )}
-          </DialogActions>
-        </Dialog>
+                />
 
-      </>
-    )
-  })}
-</Box>
+                <Typography
+                  sx={{
+                    mt: '2px',
+                    fontSize: 10,
+                    lineHeight: 1,
+                    fontWeight: active ? 700 : 500,
+                    color: active
+                      ? NAV_COLOR
+                      : '#B9B9B9',
+                    transition: 'all .3s ease',
+                  }}
+                >
+                  {label}
+                </Typography>
+              </Box>
+
+              <Dialog
+                open={showInstallModal}
+                onClose={() => setShowInstallModal(false)}
+                maxWidth="xs"
+                fullWidth
+                PaperProps={{
+                  sx: { borderRadius: 3, p: 0.5 }, // ปรับมุมโค้งให้ดูทันสมัย
+                }}
+              >
+                <DialogTitle sx={{ fontWeight: 700, fontSize: 18, pb: 1 }}>
+                  ปักหมุด YAAKZ!! Member ไว้ที่หน้าจอ
+                </DialogTitle>
+
+                <DialogContent>
+                  {isIOS ? (
+                    // --- ข้อความสำหรับ iPhone / iPad ---
+                    <>
+                      <Typography sx={{ mb: 2, fontSize: 14, color: 'text.secondary' }}>
+                        เพิ่มทางลัดลงหน้าจอมือถือ เพื่อเข้าใช้งานครั้งต่อไปได้ในคลิกเดียว ทำตาม 2 ขั้นตอนนี้เลย:
+                      </Typography>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
+                        <IosShareRoundedIcon color="primary" />
+                        <Typography sx={{ fontSize: 14 }}>
+                          1. กดปุ่ม <b>แชร์ (Share)</b> ที่แถบด้านล่างของ Safari
+                        </Typography>
+                      </Box>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                        <AddBoxOutlinedIcon color="primary" />
+                        <Typography sx={{ fontSize: 14 }}>
+                          2. เลื่อนลงมาแล้วกด <b>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</b>
+                        </Typography>
+                      </Box>
+                    </>
+                  ) : (
+                    // --- ข้อความสำหรับ Android / คอมพิวเตอร์ ---
+                    <Typography sx={{ fontSize: 14, color: 'text.secondary', lineHeight: 1.6 }}>
+                      กดเพิ่ม Icon App ลงหน้าจอมือถือหรือคอมพิวเตอร์ เพื่อเข้าใช้งาน <b>YAAKZ!! Member</b> ครั้งต่อไปได้ในคลิกเดียว ไม่ต้องพิมพ์ลิงก์ใหม่ให้เสียเวลา
+                    </Typography>
+                  )}
+                </DialogContent>
+
+                <DialogActions sx={{ px: 3, pb: 2 }}>
+                  {isIOS ? (
+                    <Button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setShowInstallModal(false);
+                      }}
+                      variant="contained"
+                      fullWidth
+                      sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
+                    >
+                      เข้าใจแล้ว
+                    </Button>
+                  ) : (
+                    <>
+                      <Button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setShowInstallModal(false);
+                        }}
+                        color="inherit"
+                        sx={{ textTransform: 'none' }}
+                      >
+                        ไว้ทีหลัง
+                      </Button>
+                      <Button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          confirmAndroidInstall();
+                        }}
+                        variant="contained"
+                        startIcon={<AddToHomeScreenRounded />}
+                        sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
+                      >
+                        เพิ่มทางลัด
+                      </Button>
+                    </>
+                  )}
+                </DialogActions>
+              </Dialog>
+
+            </React.Fragment>
+          )
+        })}
+      </Box>
+        {isInstallable && (
+          <Portal>
+            <Fab
+              variant="circular"
+              onClick={triggerInstall}
+              sx={{
+                position: 'fixed',
+                right: '16px',
+                bottom: '90px',
+
+                width: '52px',
+                height: '52px',
+                minHeight: '52px',
+                minWidth: '52px',
+
+                borderRadius: '50%',
+                padding: 0,
+
+                backgroundColor: '#1976D2',
+                color: '#FFFFFF',
+
+                zIndex: 99999,
+
+                '&:hover': {
+                  backgroundColor: '#1565C0',
+                },
+              }}
+            >
+              <AddToHomeScreenRounded sx={{ fontSize: 24 }} />
+            </Fab>
+          </Portal>
+        )}
     </Box>
   )
   

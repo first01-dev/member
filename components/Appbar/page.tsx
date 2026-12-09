@@ -344,7 +344,7 @@ export default function BottomNav() {
                 }}
               >
                 <DialogTitle sx={{ fontWeight: 700, fontSize: 18, pb: 1 }}>
-                  ปักหมุด YAAKZ!! Member ไว้ที่หน้าจอ
+                  เพิ่ม ICON YAAKZ!! Member ไว้ที่หน้าจอ
                 </DialogTitle>
 
                 <DialogContent>
@@ -409,7 +409,7 @@ export default function BottomNav() {
                         startIcon={<AddToHomeScreenRounded />}
                         sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
                       >
-                        เพิ่มทางลัด
+                        เพิ่ม Icon
                       </Button>
                     </>
                   )}

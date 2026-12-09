@@ -428,7 +428,7 @@ export default function BottomNav() {
               sx={{
                 position: 'fixed',
                 right: '16px',
-                bottom: '90px',
+                bottom: '120px',
 
                 width: '52px',
                 height: '52px',

@@ -114,16 +114,16 @@ export default function BottomNav() {
 
   const allNavItems: NavItemType[] = [
     ...navItems,
-    ...(isInstallable
-      ? [
-          {
-            label: 'Install App',
-            icon: AddToHomeScreenRounded,
-            path: '',
-            onClick: triggerInstall,
-          },
-        ]
-      : []),
+    // ...(isInstallable
+    //   ? [
+    //       {
+    //         label: 'Install App',
+    //         icon: AddToHomeScreenRounded,
+    //         path: '',
+    //         onClick: triggerInstall,
+    //       },
+    //     ]
+    //   : []),
   ];
   
   const pathname = usePathname()
@@ -438,7 +438,7 @@ export default function BottomNav() {
                 borderRadius: '50%',
                 padding: 0,
 
-                backgroundColor: '#1976D2',
+                // backgroundColor: '#1976D2',
                 color: '#FFFFFF',
 
                 zIndex: 99999,
@@ -448,7 +448,17 @@ export default function BottomNav() {
                 },
               }}
             >
-              <AddToHomeScreenRounded sx={{ fontSize: 24 }} />
+              {/* <AddToHomeScreenRounded sx={{ fontSize: 24 }} /> */}
+              <Box
+                component="img"
+                src="/images/LOGO_YAAKZ_MEMBER-02.png"
+                alt="Install App"
+                sx={{
+                  width: '100%',
+                  // height: '100%',
+                  objectFit: 'cover',
+                }}
+              />
             </Fab>
           </Portal>
         )}

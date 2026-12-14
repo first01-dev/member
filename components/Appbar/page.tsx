@@ -128,6 +128,8 @@ export default function BottomNav() {
   
   const pathname = usePathname()
 
+  const isHomePage = pathname === '/home/'
+
   const searchParams = useSearchParams()
 
   const router = useRouter()
@@ -420,7 +422,7 @@ export default function BottomNav() {
           )
         })}
       </Box>
-        {isInstallable && (
+        {isInstallable && isHomePage && (
           <Portal>
             <Fab
               variant="circular"

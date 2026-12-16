@@ -1,4 +1,4 @@
-export const version = 'V.4.1.0 Build-202610151600'
+export const version = 'V.4.2.1 Build-202612161600'
 
 export const key = {
   TOKEN: 'token',

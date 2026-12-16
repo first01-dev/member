@@ -361,29 +361,67 @@ export default function Home() {
   // CUSTOMER
   // =====================================================
 
+  // แก้ไข 2026/12/16
+  // const getCustomerList = async () => {
+  //   const stored = getLocalStorage(key.CUSTOMER)
+
+  //   if (!stored) {
+  //     clearLocalStorage(key.TOKEN)
+  //     clearLocalStorage(key.CUSTOMER)
+  //     router.replace('/login/')
+  //     return
+  //   }
+
+  //   try {
+  //     const response = await ApiService.getCustomer(stored._id)
+
+  //     // ไม่มี Token หรือไม่มี Response
+  //     if (!response) {
+  //       clearLocalStorage(key.TOKEN)
+  //       clearLocalStorage(key.CUSTOMER)
+  //       router.replace('/home/')
+  //       return
+  //     }
+
+  //     const freshData = response.data.data
+
+  //     const merged = {
+  //       ...stored,
+  //       ...freshData,
+  //     }
+
+  //     setLocalStorage(key.CUSTOMER, merged)
+  //     setUserInfo(merged)
+  //   } catch (error: any) {
+  //     if (error.response?.status === 401) {
+  //       clearLocalStorage(key.TOKEN)
+  //       clearLocalStorage(key.CUSTOMER)
+  //       router.replace('/home/')
+  //       return
+  //     }
+
+  //     console.error('ไม่สามารถโหลดข้อมูลลูกค้าได้:', error)
+  //   }
+  // }
   const getCustomerList = async () => {
     const stored = getLocalStorage(key.CUSTOMER)
 
-    if (!stored) {
-      clearLocalStorage(key.TOKEN)
-      clearLocalStorage(key.CUSTOMER)
-      router.replace('/login/')
+    // กรณีไม่มี Customer ให้เข้า Home ได้ตามปกติ
+    if (!stored?._id) {
+      setUserInfo(null)
+      setIsRegisterFlow(false)
+      setOpenFormEditUser(false)
       return
     }
 
     try {
       const response = await ApiService.getCustomer(stored._id)
 
-      // ไม่มี Token หรือไม่มี Response
-      if (!response) {
-        clearLocalStorage(key.TOKEN)
-        clearLocalStorage(key.CUSTOMER)
-        router.replace('/home/')
-        return
-      }
+      const freshData = response?.data?.data
 
-      const freshData = response.data.data
+      if (!freshData) return
 
+      // รวมข้อมูล Customer เดิมกับข้อมูลใหม่จาก API
       const merged = {
         ...stored,
         ...freshData,
@@ -391,11 +429,29 @@ export default function Home() {
 
       setLocalStorage(key.CUSTOMER, merged)
       setUserInfo(merged)
+
+      // ตรวจสอบเบอร์โทรศัพท์
+      const hasPhone = Boolean(
+        String(freshData?.phone ?? '').trim()
+      )
+
+      setIsRegisterFlow(!hasPhone)
+      setOpenFormEditUser(!hasPhone)
+
+      clearLocalStorage(key.IS_NEW_REGISTER)
+
     } catch (error: any) {
+
+      // กรณี Token หมดอายุหรือไม่ผ่านการยืนยันตัวตน
       if (error.response?.status === 401) {
         clearLocalStorage(key.TOKEN)
         clearLocalStorage(key.CUSTOMER)
-        router.replace('/home/')
+
+        setUserInfo(null)
+        setIsRegisterFlow(false)
+        setOpenFormEditUser(false)
+
+        router.replace('/login/')
         return
       }
 
@@ -476,53 +532,54 @@ export default function Home() {
     getCustomerList()
   }, [])
 
-  React.useEffect(() => {
-    const checkCustomer = async () => {
-      const customer = getLocalStorage(key.CUSTOMER)
+  // แก้ไข 2026/12/16
+  // React.useEffect(() => {
+  //   const checkCustomer = async () => {
+  //     const customer = getLocalStorage(key.CUSTOMER)
 
-      if (!customer?._id) {
-        clearLocalStorage(key.TOKEN)
-        clearLocalStorage(key.CUSTOMER)
-        router.replace('/home/')
-        return
-      }
+  //     if (!customer?._id) {
+  //       clearLocalStorage(key.TOKEN)
+  //       clearLocalStorage(key.CUSTOMER)
+  //       router.replace('/home/')
+  //       return
+  //     }
 
-      try {
-        const res = await ApiService.getCustomer(customer._id)
+  //     try {
+  //       const res = await ApiService.getCustomer(customer._id)
 
-        if (!res) {
-          clearLocalStorage(key.TOKEN)
-          clearLocalStorage(key.CUSTOMER)
-          router.replace('/home/')
-          return
-        }
+  //       if (!res) {
+  //         clearLocalStorage(key.TOKEN)
+  //         clearLocalStorage(key.CUSTOMER)
+  //         router.replace('/home/')
+  //         return
+  //       }
 
-        const customerInfo = res.data.data
+  //       const customerInfo = res.data.data
 
-        const hasPhone = Boolean(String(customerInfo?.phone ?? '').trim())
+  //       const hasPhone = Boolean(String(customerInfo?.phone ?? '').trim())
 
-        if (hasPhone) {
-          setIsRegisterFlow(false)
-          setOpenFormEditUser(false)
-        } else {
-          setOpenFormEditUser(true)
-        }
+  //       if (hasPhone) {
+  //         setIsRegisterFlow(false)
+  //         setOpenFormEditUser(false)
+  //       } else {
+  //         setOpenFormEditUser(true)
+  //       }
 
-        clearLocalStorage(key.IS_NEW_REGISTER)
-      } catch (error: any) {
-        if (error.response?.status === 401) {
-          clearLocalStorage(key.TOKEN)
-          clearLocalStorage(key.CUSTOMER)
-          router.replace('/login/')
-          return
-        }
+  //       clearLocalStorage(key.IS_NEW_REGISTER)
+  //     } catch (error: any) {
+  //       if (error.response?.status === 401) {
+  //         clearLocalStorage(key.TOKEN)
+  //         clearLocalStorage(key.CUSTOMER)
+  //         router.replace('/login/')
+  //         return
+  //       }
 
-        console.error('Check customer error:', error)
-      }
-    }
+  //       console.error('Check customer error:', error)
+  //     }
+  //   }
 
-    checkCustomer()
-  }, [router])
+  //   checkCustomer()
+  // }, [router])
 
 
 
